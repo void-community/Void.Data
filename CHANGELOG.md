@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.16](https://github.com/void-community/Void.Data/compare/v0.1.15...v0.1.16) (2026-12-11)
+
+
+### Features
+
+* add new resource files ([#58](https://github.com/void-community/Void.Data/issues/58)) ([8586ddf](https://github.com/void-community/Void.Data/commit/8586ddf013c6fd7b043331a217560eaa36507522))
+
 ## [0.1.15](https://github.com/void-community/Void.Data/compare/v0.1.14...v0.1.15) (2026-10-19)
 
 
