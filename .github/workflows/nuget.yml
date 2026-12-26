@@ -17,6 +17,9 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     if: ${{ fromJson(inputs.release) }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,8 +39,14 @@ jobs:
         shell: bash
         run: mv artifacts/Void.Data.${{ inputs.app-version }}.nupkg artifacts/void-data.nupkg
 
+      - name: NuGet Login
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: Shonz1
+
       - name: NuGet Push
-        run: dotnet nuget push artifacts/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.NUGET_API_KEY }}
+        run: dotnet nuget push artifacts/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
 
       - name: Upload a Pack Artifacts
         uses: actions/upload-artifact@v4
