@@ -41,7 +41,6 @@ jobs:
   nuget:
     needs: [build,semver]
     uses: ./.github/workflows/nuget.yml
-    secrets: inherit
     with:
       dotnet-version: ${{ needs.semver.outputs.dotnet-version }}
       app-version: ${{ needs.semver.outputs.app-version }}
