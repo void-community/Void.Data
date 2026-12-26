@@ -41,7 +41,7 @@ jobs:
             git checkout -b ${BRANCH_NAME}
             git commit -m "feat: add new resource files"
             git push origin HEAD:${BRANCH_NAME}
-            gh pr create --title "feat: add resource files" --body "This PR adds the resource files." --head ${BRANCH_NAME} --base main --reviewer ${{ github.repository_owner }}
+            gh pr create --title "feat: add resource files" --body "This PR adds the resource files." --head ${BRANCH_NAME} --base main
           else
             echo "No changes to commit."
           fi
