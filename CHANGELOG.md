@@ -1,5 +1,12 @@
 # Changelog
 
+## [26.12.0](https://github.com/void-community/Void.Data/compare/v0.1.16...v26.12.0) (2026-12-26)
+
+
+### Bug Fixes
+
+* restore NuGet publishing and switch to CalVer versions ([#74](https://github.com/void-community/Void.Data/issues/74)) ([ba314ed](https://github.com/void-community/Void.Data/commit/ba314eda838f8c6582542902b8b132efcf2acd65))
+
 ## [0.1.16](https://github.com/void-community/Void.Data/compare/v0.1.15...v0.1.16) (2026-12-26)
 
 
