@@ -64,3 +64,32 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           config-file: .github/RELEASE_PLEASE/config.json
           manifest-file: .github/RELEASE_PLEASE/manifest.json
+          skip-github-pull-request: true
+
+      # CalVer: YY.M.MICRO (UTC). MICRO starts at 0 and resets every month.
+      # The month has no leading zero because NuGet strips it.
+      - name: Compute next CalVer version
+        id: calver
+        run: |
+          current=$(jq -r '.["."]' .github/RELEASE_PLEASE/manifest.json)
+          period=$(date -u +'%y.%-m')
+          if [ "${current%.*}" = "$period" ]; then
+            next="${period}.$(( ${current##*.} + 1 ))"
+          else
+            next="${period}.0"
+          fi
+          echo "result=${next}" >> "$GITHUB_OUTPUT"
+
+      # The action ignores release-as when a manifest is used, the CLI does not.
+      - name: Create or update release pull request
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEXT_VERSION: ${{ steps.calver.outputs.result }}
+        run: |
+          npx --yes release-please@17.13.1 release-pr \
+            --token="$GITHUB_TOKEN" \
+            --repo-url="$GITHUB_REPOSITORY" \
+            --target-branch=main \
+            --config-file=.github/RELEASE_PLEASE/config.json \
+            --manifest-file=.github/RELEASE_PLEASE/manifest.json \
+            --release-as="$NEXT_VERSION"
