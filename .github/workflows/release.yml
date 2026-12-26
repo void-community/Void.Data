@@ -17,31 +17,31 @@ on:
     branches: ["main"]
 
 jobs:
-  semver:
+  version:
     uses: ./.github/workflows/version.yml
     secrets: inherit
     with:
       dotnet-version: ${{ github.event.inputs.dotnet-version }}
 
   build:
-    needs: semver
+    needs: version
     uses: ./.github/workflows/dotnet.yml
     with:
-      dotnet-version: ${{ needs.semver.outputs.dotnet-version }}
-      app-version: ${{ needs.semver.outputs.app-version }}
+      dotnet-version: ${{ needs.version.outputs.dotnet-version }}
+      app-version: ${{ needs.version.outputs.app-version }}
 
   github:
-    needs: [build,semver]
+    needs: [build,version]
     uses: ./.github/workflows/github.yml
     secrets: inherit
     with:
-      tag-name: ${{ needs.semver.outputs.tag-name }}
-      release: ${{ needs.semver.outputs.release }}
+      tag-name: ${{ needs.version.outputs.tag-name }}
+      release: ${{ needs.version.outputs.release }}
 
   nuget:
-    needs: [build,semver]
+    needs: [build,version]
     uses: ./.github/workflows/nuget.yml
     with:
-      dotnet-version: ${{ needs.semver.outputs.dotnet-version }}
-      app-version: ${{ needs.semver.outputs.app-version }}
-      release: ${{ needs.semver.outputs.release }}
+      dotnet-version: ${{ needs.version.outputs.dotnet-version }}
+      app-version: ${{ needs.version.outputs.app-version }}
+      release: ${{ needs.version.outputs.release }}

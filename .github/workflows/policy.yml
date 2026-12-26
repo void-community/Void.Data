@@ -4,15 +4,15 @@ on:
   pull_request:
 
 jobs:
-  semver:
+  version:
     uses: ./.github/workflows/version.yml
     secrets: inherit
     with:
       release-please: false
 
   build:
-    needs: semver
+    needs: version
     uses: ./.github/workflows/dotnet.yml
     with:
-      dotnet-version: ${{ needs.semver.outputs.dotnet-version }}
-      app-version: ${{ needs.semver.outputs.app-version }}
+      dotnet-version: ${{ needs.version.outputs.dotnet-version }}
+      app-version: ${{ needs.version.outputs.app-version }}
